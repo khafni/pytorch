@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional
-
 import torch
 import torch.ao.nn.intrinsic as nni
 import torch.ao.nn.qat as nnqat
@@ -44,7 +42,7 @@ class LinearReLU(nnqat.Linear, _FusedModule):
         in_features: int,
         out_features: int,
         bias: bool = True,
-        qconfig: Optional[object] = None,
+        qconfig: object | None = None,
     ) -> None:
         super().__init__(in_features, out_features, bias, qconfig)
 
